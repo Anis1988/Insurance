@@ -83,10 +83,11 @@ a:hover{color:var(--link-hover)}
 .hero{padding:40px 0}
 .hero-card{position:relative;background:linear-gradient(180deg,var(--surface),var(--surface-soft));border-radius:16px;padding:32px;text-align:center;border:1px solid var(--border-soft);box-shadow:0 10px 24px rgba(12,30,48,0.08), 0 1px 4px rgba(0,0,0,0.03);backdrop-filter:blur(6px);z-index:1}
 .hero-card::before{content:"";position:absolute;inset:-1px;border-radius:18px;padding:1px;background:linear-gradient(90deg,var(--accent),var(--accent-2));-webkit-mask:linear-gradient(#000,#000);mask:linear-gradient(#000,#000);filter:blur(8px);opacity:0.12;pointer-events:none;z-index:0}
-.hero h2{margin:0 0 12px;color:var(--text);text-align:center}
-.hero h2 .hl-line{display:block;font-size:clamp(20px,3.2vw,32px);font-weight:600;line-height:1.05;letter-spacing:-0.4px;color:var(--text);text-transform:none}
+.hero h1,.hero h2{margin:0 0 12px;color:var(--text);text-align:center}
+.hero h1{font-size:1.5em}
+.hero h1 .hl-line,.hero h2 .hl-line{display:block;font-size:clamp(20px,3.2vw,32px);font-weight:600;line-height:1.05;letter-spacing:-0.4px;color:var(--text);text-transform:none}
 /* remove per-line size overrides to keep all lines uniform */
-.hero h2 .hl-main,.hero h2 .hl-sub{font-size:inherit;font-weight:inherit;color:inherit}
+.hero h1 .hl-main,.hero h1 .hl-sub,.hero h2 .hl-main,.hero h2 .hl-sub{font-size:inherit;font-weight:inherit;color:inherit}
 .hero .lead{color:var(--muted);font-size:17px;margin:0 auto 20px;max-width:880px}
 .ctas{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
 .btn{display:inline-block;padding:12px 18px;border-radius:12px;text-decoration:none;background:var(--accent);color:#fff;border:1px solid transparent;transition:transform .18s ease,box-shadow .18s ease,background .18s ease}
@@ -141,7 +142,7 @@ a:hover{color:var(--link-hover)}
 .footer-bottom{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .footer-bottom small{color:var(--muted)}
 @media(min-width:720px){
-  .hero h2{font-size:44px}
+  .hero h1,.hero h2{font-size:44px}
   .hero-card{padding:44px}
   .brand h1{font-size:22px}
   .brand h1 .line1{font-size:34px}

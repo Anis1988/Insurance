@@ -25,6 +25,8 @@ function App() {
   const [debug, setDebug] = useState('')
 
   const year = useMemo(() => new Date().getFullYear(), [])
+  // Technical EmailJS delivery details are only shown when the page is opened with ?debug
+  const showDebug = useMemo(() => new URLSearchParams(window.location.search).has('debug'), [])
 
   useEffect(() => {
     document.title = 'Issad Farmers Insurance Agency'
@@ -41,8 +43,14 @@ function App() {
 
   useEffect(() => {
     document.body.style.overflow = privacyOpen ? 'hidden' : ''
+    if (!privacyOpen) return undefined
+    const handleKeyDown = (event) => {
+      if (event.key === 'Escape') setPrivacyOpen(false)
+    }
+    document.addEventListener('keydown', handleKeyDown)
     return () => {
       document.body.style.overflow = ''
+      document.removeEventListener('keydown', handleKeyDown)
     }
   }, [privacyOpen])
 
@@ -143,7 +151,9 @@ function App() {
 
       setStatus({
         type: 'error',
-        message: `Sorry, something went wrong. EmailJS said: ${responseText}`,
+        message: showDebug
+          ? `Sorry, something went wrong. EmailJS said: ${responseText}`
+          : 'Sorry, something went wrong. Please try again, call 630-335-8885 or email aissad@farmersagent.com.',
       })
       setDebug(`Delivery debug: status=${statusCode}, text=${responseText}, details=${detailsValue}, time=${new Date().toLocaleString()}`)
     } finally {
@@ -180,10 +190,10 @@ function App() {
         <section className="hero">
           <div className="container">
             <div className="hero-card">
-              <h2 className="multi-line">
+              <h1 className="multi-line">
                 <span className="hl-line">Welcome to</span>
                 <span className="hl-line hl-main">Issad Farmers Insurance Agency</span>
-              </h2>
+              </h1>
               <p className="lead">
                 At Issad Farmers Insurance Agency, we believe insurance should not be complicated.
                 We partner with Farmers Insurance to provide reliable coverage, competitive rates,
@@ -283,7 +293,7 @@ function App() {
                 )}
                 <span>{status.message}</span>
               </div>
-              <div id="insuranceFormDebug" className={`form-debug ${status.type === 'success' ? 'success' : status.type === 'error' ? 'error' : ''}`} aria-live="polite" aria-atomic="true">{debug}</div>
+              <div id="insuranceFormDebug" className={`form-debug ${status.type === 'success' ? 'success' : status.type === 'error' ? 'error' : ''}`} aria-live="polite" aria-atomic="true">{showDebug ? debug : ''}</div>
             </form>
           </div>
         </section>
